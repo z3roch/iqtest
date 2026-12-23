@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Міжнародний IQ-тест — Офіційна адаптація 2026</title>
+    <style>
+        /* =====================================================
+           АКАДЕМІЧНІ СТИЛІ (БЕЗ ЗОВНІШНІХ ЗАЛЕЖНОСТЕЙ)
+           ===================================================== */
+        :root {
+            --bg: #f4f6f9;
+            --surface: #ffffff;
+            --surface-alt: #f8fafc;
+            --border: #e2e8f0;
+            --border-strong: #cbd5e1;
+            --text: #0f172a;
+            --text-muted: #475569;
+            --text-light: #64748b;
+            --primary: #1e3a8a;
+            --primary-hover: #172554;
+            --primary-soft: #eff6ff;
+            --accent: #0f766e;
+            --accent-soft: #f0fdfa;
+            --danger: #b91c1c;
+            --danger-soft: #fef2f2;
+            --gold: #b45309;
+            --radius: 14px;
+            --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+            --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font);
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Верхній академічний хедер */
+        .topbar {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            padding: 12px 16px;
+        }
+
+        .topbar-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .brand-logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: var(--primary);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 14px;
+            letter-spacing: -0.5px;
+            flex-shrink: 0;
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-title {
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--text);
+            line-height: 1.2;
+        }
+
+        .brand-sub {
+            font-size: 11px;
+            color: var(--text-light);
+            letter-spacing: 0.2px;
+        }
+
+        .status-strip {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 12px;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+        }
+
+        .saved-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--accent);
+            background: var(--accent-soft);
+            border: 1px solid #ccfbf1;
+            padding: 4px 8px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-family: var(--font);
+            font-weight: 600;
+        }
+
+        .saved-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #14b8a6;
+        }
+
+        .progress-track {
+            max-width: 820px;
+            margin: 10px auto 0;
+            height: 5px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+            display: none;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 1%;
+            background: linear-gradient(90deg, var(--primary), #2563eb);
+            transition: width 0.25s ease;
+        }
+
+        /* Основна область */
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px 48px;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 760px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 36px 32px;
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 24px 18px;
+            }
+            .status-strip {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+
+        .screen {
+            display: none;
+        }
+        .screen.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Бейджі на старті */
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .badge {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 5px 10px;
+            border-radius: 6px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            border: 1px solid #dbeafe;
+        }
+
+        .badge.neutral {
+            background: var(--surface-alt);
+            color: var(--text-muted);
+            border-color: var(--border);
+        }
+
+        h1 {
+            font-size: 28px;
+            line-height: 1.25;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 12px;
+            letter-spacing: -0.4px;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 23px; }
+        }
+
+        .lead {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 24px;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 26px;
+        }
+
+        @media (max-width: 520px) {
+            .meta-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .meta-box {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px;
+        }
+
+        .meta-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--text-light);
+            letter-spacing: 0.4px;
+            margin-bottom: 4px;
+        }
+
+        .meta-val {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border-strong);
+            border-radius: 10px;
+            font-size: 15px;
+            font-family: var(--font);
+            color: var(--text);
+            background: #fff;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: var(--font);
+            font-weight: 600;
+            font-size: 15px;
+            padding: 13px 22px;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.99);
+        }
+
+        .btn-secondary {
+            background: var(--surface-alt);
+            color: var(--text);
+            border-color: var(--border-strong);
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .disclaimer {
+            margin-top: 16px;
+            font-size: 12px;
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        /* Екран питань */
+        .q-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .q-counter {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary);
+            background: var(--primary-soft);
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .q-category {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .q-text {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 22px;
+            line-height: 1.4;
+        }
+
+        @media (max-width: 600px) {
+            .q-text { font-size: 18px; }
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .option-btn {
+            width: 100%;
+            text-align: left;
+            padding: 14px 16px;
+            background: #fff;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-family: var(--font);
+            font-size: 15px;
+            color: var(--text);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.15s ease;
+        }
+
+        .option-btn:hover {
+            border-color: #93c5fd;
+            background: #f8fafc;
+        }
+
+        .option-btn.selected {
+            border-color: var(--primary);
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .opt-letter {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            background: var(--surface-alt);
+            border: 1px solid var(--border-strong);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+
+        .option-btn.selected .opt-letter {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .q-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            border-top: 1px solid var(--border);
+            padding-top: 18px;
+        }
+
+        /* Екран обробки */
+        .processing-box {
+            text-align: center;
+            padding: 24px 0;
+        }
+
+        .spinner {
+            width: 56px;
+            height: 56px;
+            border: 4px solid #e2e8f0;
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.9s linear infinite;
+            margin: 0 auto 22px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .proc-percent {
+            font-family: var(--font-mono);
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .proc-status {
+            font-size: 14px;
+            color: var(--text-muted);
+            min-height: 22px;
+            margin-bottom: 18px;
+        }
+
+        .proc-bar {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .proc-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--primary);
+            transition: width 0.2s linear;
+        }
+
+        /* Фінальний сертифікат / Пранк */
+        .cert-wrapper {
+            border: 2px solid var(--primary);
+            border-radius: 14px;
+            padding: 28px 24px;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .cert-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 14px;
+            margin-bottom: 22px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .cert-seal {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 2px dashed var(--danger);
+            color: var(--danger);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            text-align: center;
+            line-height: 1.05;
+            transform: rotate(-12deg);
+        }
+
+        .iq-hero {
+            text-align: center;
+            margin: 18px 0 22px;
+        }
+
+        .iq-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-light);
+            font-weight: 700;
+        }
+
+        .iq-number {
+            font-size: 68px;
+            font-weight: 900;
+            color: var(--danger);
+            line-height: 1.05;
+            letter-spacing: -2px;
+            margin: 6px 0;
+        }
+
+        .iq-subtitle {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text);
+            background: var(--danger-soft);
+            border: 1px solid #fecaca;
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 999px;
+        }
+
+        /* Графік розподілу Гаусса (SVG) */
+        .chart-box {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px 12px 10px;
+            margin-bottom: 20px;
+        }
+
+        .chart-caption {
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-light);
+            margin-top: 6px;
+        }
+
+        .verdict-box {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-left: 4px solid #d97706;
+            border-radius: 8px;
+            padding: 14px 16px;
+            font-size: 14px;
+            color: #451a03;
+            margin-bottom: 18px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        @media (max-width: 520px) {
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+
+        .stat-item {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+        }
+
+        .stat-key {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-bottom: 2px;
+        }
+
+        .stat-val {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .actions-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .actions-row .btn {
+            flex: 1 1 200px;
+        }
+
+        .audio-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-bottom: 14px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .audio-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .btn-sm {
+            padding: 7px 12px;
+            font-size: 13px;
+        }
+
+        /* Тост-сповіщення */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: #0f172a;
+            color: #fff;
+            padding: 11px 18px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            opacity: 0;
+            transition: all 0.25s ease;
+            z-index: 100;
+            pointer-events: none;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        footer {
+            text-align: center;
+            padding: 16px;
+            font-size: 11px;
+            color: var(--text-light);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Верхня панель -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand" id="logo-secret" title="Міжнародний інститут когнітивної оцінки">
+                <div class="brand-logo">IQ</div>
+                <div class="brand-text">
+                    <span class="brand-title">Міжнародний IQ-тест</span>
+                    <span class="brand-sub">Офіційна адаптація 2026 • Протокол WAIS-IV</span>
+                </div>
+            </div>
+
+            <div class="status-strip" id="quiz-topbar-stats" style="display: none;">
+                <span id="live-timer">00:00</span>
+                <span class="saved-badge">
+                    <span class="saved-dot"></span>
+                    Збережено автоматично
+                </span>
+            </div>
+        </div>
+        <div class="progress-track" id="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+    </header>
+
+    <main>
+        <div class="card">
+
+            <!-- 1. СТАРТОВИЙ ЕКРАН -->
+            <section class="screen active" id="screen-start">
+                <div class="badges">
+                    <span class="badge">Сертифіковано 2026</span>
+                    <span class="badge neutral">Шкала Векслера</span>
+                    <span class="badge neutral">100 завдань</span>
+                </div>
+
+                <h1>Міжнародний тест інтелекту та логічного мислення</h1>
+                <p class="lead">
+                    Стандартизована методика оцінки аналітичних здібностей, числових закономірностей, вербальної логіки та просторової уяви. Відповідайте уважно — система фіксує не лише правильність, а й час реакції.
+                </p>
+
+                <div class="meta-grid">
+                    <div class="meta-box">
+                        <div class="meta-label">Кількість питань</div>
+                        <div class="meta-val">100 завдань</div>
+                    </div>
+                    <div class="meta-box">
+                        <div class="meta-label">Рекомендований час</div>
+                        <div class="meta-val">15–30 хв</div>
+                    </div>
+                    <div class="meta-box">
+                        <div class="meta-label">Оцінювання</div>
+                        <div class="meta-val">IQ (σ = 15)</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="user-name">Ім'я або прізвище для сертифіката (необов'язково)</label>
+                    <input type="text" id="user-name" placeholder="Наприклад: Олександр Коваленко" maxlength="50">
+                </div>
+
+                <button class="btn btn-primary" id="btn-start">
+                    Розпочати тестування →
+                </button>
+                <p class="disclaimer">
+                    Тестування проводиться анонімно. Прогрес автоматично зберігається у вашому браузері.
+                </p>
+            </section>
+
+            <!-- 2. ЕКРАН ТЕСТУВАННЯ -->
+            <section class="screen" id="screen-quiz">
+                <div class="q-header">
+                    <span class="q-counter" id="q-counter">Питання 1 / 100</span>
+                    <span class="q-category" id="q-category">Числові послідовності</span>
+                </div>
+
+                <h2 class="q-text" id="q-text">Завантаження...</h2>
+
+                <div class="options-list" id="options-list"></div>
+
+                <div class="q-footer">
+                    <button class="btn btn-secondary btn-sm" id="btn-prev">← Назад</button>
+                    <button class="btn btn-primary" id="btn-next" style="width: auto; min-width: 140px;" disabled>Далі →</button>
+                </div>
+            </section>
+
+            <!-- 3. ЕКРАН ОБРОБКИ РЕЗУЛЬТАТІВ -->
+            <section class="screen" id="screen-processing">
+                <div class="processing-box">
+                    <div class="spinner"></div>
+                    <h2 style="font-size: 22px; margin-bottom: 8px;">Обробка результатів тестування</h2>
+                    <div class="proc-percent" id="proc-percent">0%</div>
+                    <p class="proc-status" id="proc-status">Ініціалізація статистичного модуля...</p>
+                    <div class="proc-bar">
+                        <div class="proc-bar-fill" id="proc-bar-fill"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. ФІНАЛЬНИЙ СЕРТИФІКАТ (ПРАНК) -->
+            <section class="screen" id="screen-result">
+                <div class="audio-bar">
+                    <span class="audio-label">🎵 Звуковий супровід результату:</span>
+                    <div style="display: flex; gap: 6px;">
+                        <button class="btn btn-secondary btn-sm" id="btn-trombone">🎺 Сумний тромбон</button>
+                        <button class="btn btn-secondary btn-sm" id="btn-beat">🔊 Мем-біт</button>
+                    </div>
+                </div>
+
+                <div class="cert-wrapper" id="cert-card">
+                    <div class="cert-top">
+                        <div>
+                            <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-light); font-weight: 700;">Офіційний сертифікат • № IQ-2026-404</div>
+                            <div style="font-size: 18px; font-weight: 800; color: var(--primary);" id="cert-name">Кандидат: Невідомий геній</div>
+                        </div>
+                        <div class="cert-seal">Офіц.<br>провал</div>
+                    </div>
+
+                    <div class="iq-hero">
+                        <div class="iq-label">Ваш підтверджений результат</div>
+                        <div class="iq-number" id="cert-iq">20 IQ</div>
+                        <div class="iq-subtitle" id="cert-rank">Нижче рівня кімнатної рослини</div>
+                    </div>
+
+                    <!-- Графік нормального розподілу (крива Гаусса) -->
+                    <div class="chart-box">
+                        <svg viewBox="0 0 400 130" width="100%" height="auto" aria-label="Шкала розподілу IQ">
+                            <!-- Сітка та вісь -->
+                            <line x1="20" y1="105" x2="380" y2="105" stroke="#cbd5e1" stroke-width="1.5"/>
+                            <!-- Крива Гаусса -->
+                            <path d="M 20 105 C 80 105, 115 95, 145 55 C 168 24, 185 15, 200 15 C 215 15, 232 24, 255 55 C 285 95, 320 105, 380 105"
+                                  fill="rgba(30, 58, 138, 0.12)" stroke="#1e3a8a" stroke-width="2.5"/>
+                            <!-- Середня лінія 100 IQ -->
+                            <line x1="200" y1="15" x2="200" y2="105" stroke="#94a3b8" stroke-dasharray="3 3" stroke-width="1.2"/>
+                            <text x="200" y="122" text-anchor="middle" font-size="10" fill="#475569" font-family="sans-serif">100 (Норма)</text>
+                            <text x="115" y="122" text-anchor="middle" font-size="10" fill="#64748b" font-family="sans-serif">70</text>
+                            <text x="285" y="122" text-anchor="middle" font-size="10" fill="#64748b" font-family="sans-serif">130</text>
+                            <!-- Мітка користувача далеко зліва -->
+                            <line x1="34" y1="45" x2="34" y2="105" stroke="#b91c1c" stroke-width="2.5"/>
+                            <circle cx="34" cy="105" r="5" fill="#b91c1c"/>
+                            <rect x="10" y="20" width="52" height="22" rx="4" fill="#b91c1c"/>
+                            <text x="36" y="34" text-anchor="middle" font-size="10" font-weight="bold" fill="#ffffff" font-family="sans-serif" id="chart-marker-text">ВИ: 20</text>
+                        </svg>
+                        <div class="chart-caption">Ваш показник знаходиться нижче <strong>0.001%</strong> населення планети.</div>
+                    </div>
+
+                    <div class="verdict-box" id="cert-verdict">
+                        <strong>Офіційний вердикт:</strong> Абсолютний рекорд. Щоб набрати 20 IQ на 100 питаннях, потрібно мати талант. Можливо, ви клацали носом або довірилися інтуїції хлібини.
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-key">Витрачено часу</div>
+                            <div class="stat-val" id="stat-time">0 хв 00 сек</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-key">Точність логіки</div>
+                            <div class="stat-val" id="stat-accuracy">2%</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-key">Стан мозку</div>
+                            <div class="stat-val">Режим енергозбереження</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-key">Еквівалент</div>
+                            <div class="stat-val" id="stat-compare">Між кактусом і порожнім Excel</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="actions-row">
+                    <button class="btn btn-primary" id="btn-download">📥 Завантажити сертифікат</button>
+                    <button class="btn btn-secondary" id="btn-share">🔗 Скинути другу, хай теж пройде</button>
+                </div>
+                <div style="text-align: center; margin-top: 12px;">
+                    <button class="btn btn-secondary btn-sm" id="btn-restart">Пройти тест ще раз</button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer>
+        © 2026 Міжнародний інститут когнітивних вимірювань. Всі права захищено.
+    </footer>
+
+    <div class="toast" id="toast">Посилання скопійовано!</div>
+
+    <script>
+        /* =====================================================
+           100 РЕАЛЬНИХ ЛОГІЧНИХ, МАТЕМАТИЧНИХ ТА ВЕРБАЛЬНИХ ПИТАНЬ
+           ===================================================== */
+        const QUESTIONS = [
+            // --- 1–20: Числові послідовності ---
+            { cat: "Числові послідовності", q: "Яке число має продовжити ряд: 2, 4, 8, 16, 32, ...?", opts: ["48", "64", "54", "60"], a: 1 },
+            { cat: "Числові послідовності", q: "Продовжіть послідовність: 1, 1, 2, 3, 5, 8, 13, ...?", opts: ["18", "20", "21", "26"], a: 2 },
+            { cat: "Числові послідовності", q: "Знайдіть пропущене число: 3, 6, 11, 18, 27, ...?", opts: ["36", "38", "39", "41"], a: 1 },
+            { cat: "Числові послідовності", q: "Яке число наступне: 100, 95, 85, 70, 50, ...?", opts: ["25", "30", "20", "35"], a: 0 },
+            { cat: "Числові послідовності", q: "Продовжіть ряд: 4, 9, 16, 25, 36, ...?", opts: ["42", "45", "49", "56"], a: 2 },
+            { cat: "Числові послідовності", q: "Яке число йде далі: 2, 6, 12, 20, 30, ...?", opts: ["40", "42", "44", "48"], a: 1 },
+            { cat: "Числові послідовності", q: "Знайдіть наступний елемент: 5, 10, 20, 40, ...?", opts: ["60", "70", "80", "100"], a: 2 },
+            { cat: "Числові послідовності", q: "Продовжіть ряд: 1, 4, 9, 16, 25, 36, 49, ...?", opts: ["60", "64", "72", "81"], a: 1 },
+            { cat: "Числові послідовності", q: "Яке число пропущене: 7, 14, 17, 34, 37, ...?", opts: ["74", "40", "71", "64"], a: 0 },
+            { cat: "Числові послідовності", q: "Продовжіть: 81, 27, 9, 3, ...?", opts: ["0", "1", "2", "0.5"], a: 1 },
+            { cat: "Числові послідовності", q: "Яке число зайве у ряді: 2, 3, 5, 7, 9, 11, 13?", opts: ["3", "9", "11", "13"], a: 1 },
+            { cat: "Числові послідовності", q: "Знайдіть наступне число: 10, 12, 16, 22, 30, ...?", opts: ["38", "40", "42", "36"], a: 1 },
+            { cat: "Числові послідовності", q: "Продовжіть ряд: 1, 2, 6, 24, 120, ...?", opts: ["240", "600", "720", "840"], a: 2 },
+            { cat: "Числові послідовності", q: "Яке число наступне: 19, 17, 13, 11, 7, ...?", opts: ["5", "3", "6", "4"], a: 0 },
+            { cat: "Числові послідовності", q: "Продовжіть: 0, 1, 3, 6, 10, 15, ...?", opts: ["19", "20", "21", "24"], a: 2 },
+            { cat: "Числові послідовності", q: "Знайдіть закономірність: 3, 9, 27, 81, ...?", opts: ["162", "216", "243", "324"], a: 2 },
+            { cat: "Числові послідовності", q: "Яке число наступне: 64, 32, 16, 8, ...?", opts: ["2", "4", "6", "0"], a: 1 },
+            { cat: "Числові послідовності", q: "Продовжіть: 12, 11, 13, 12, 14, 13, ...?", opts: ["12", "14", "15", "16"], a: 2 },
+            { cat: "Числові послідовності", q: "Знайдіть число: 1, 8, 27, 64, ...?", opts: ["100", "125", "144", "216"], a: 1 },
+            { cat: "Числові послідовності", q: "Яке число йде далі: 21, 18, 15, 12, ...?", opts: ["10", "9", "8", "6"], a: 1 },
+
+            // --- 21–40: Логічні задачі та силогізми ---
+            { cat: "Силогізми та логіка", q: "Усі троянди — квіти. Деякі квіти швидко в'януть. Що точно випливає?", opts: ["Усі троянди швидко в'януть", "Деякі троянди швидко в'януть", "Жодне з тверджень не є обов'язковим", "Квіти — це тільки троянди"], a: 2 },
+            { cat: "Силогізми та логіка", q: "Олег вищий за Максима, а Максим вищий за Дениса. Хто найнижчий?", opts: ["Олег", "Максим", "Денис", "Неможливо визначити"], a: 2 },
+            { cat: "Силогізми та логіка", q: "Якщо сьогодні йде дощ, то асфальт мокрий. Асфальт мокрий. Чи означає це, що точно йде дощ?", opts: ["Так, однозначно", "Ні, його могли полити", "Тільки влітку", "Залежить від температури"], a: 1 },
+            { cat: "Силогізми та логіка", q: "У темній кімнаті є 10 чорних і 10 білих шкарпеток. Скільки мінімум треба взяти навмання, щоб отримати пару одного кольору?", opts: ["2", "3", "10", "11"], a: 1 },
+            { cat: "Силогізми та логіка", q: "Брат вашого батька — це хто?", opts: ["Дідусь", "Дядько", "Двоюрідний брат", "Племінник"], a: 1 },
+            { cat: "Силогізми та логіка", q: "Усі програмісти люблять каву. Андрій не любить каву. Отже:", opts: ["Андрій — програміст", "Андрій не програміст", "Андрій п'є чай", "Недостатньо даних"], a: 1 },
+            { cat: "Силогізми та логіка", q: "У перегонах ви обігнали бігуна, який біг другим. На якому місці ви тепер?", opts: ["Першому", "Другому", "Третьому", "Останньому"], a: 1 },
+            { cat: "Силогізми та логіка", q: "Скільки місяців у році мають 28 днів?", opts: ["1", "2", "6", "Усі 12"], a: 3 },
+            { cat: "Силогізми та логіка", q: "У фермера було 17 овець. Усі, крім 9, розбіглися. Скільки залишилося?", opts: ["8", "9", "0", "17"], a: 1 },
+            { cat: "Силогізми та логіка", q: "Жоден птах не є рибою. Усі пінгвіни — птахи. Висновок:", opts: ["Деякі пінгвіни — риби", "Жоден пінгвін не є рибою", "Усі риби плавають", "Пінгвіни літають"], a: 1 },
+            { cat: "Силогізми та логіка", q: "Батько Івана має трьох синів: Петро, Павло і ...?", opts: ["Микола", "Олег", "Іван", "Дмитро"], a: 2 },
+            { cat: "Силогізми та логіка", q: "Якщо ви обженете останнього в забігу, на якому місці опинитеся?", opts: ["Передостанньому", "Останньому", "Це неможливо", "Першому"], a: 2 },
+            { cat: "Силогізми та логіка", q: "Що важче: 1 кг заліза чи 1 кг пір'я?", opts: ["Залізо", "Пір'я", "Однакова вага", "Залежить від об'єму"], a: 2 },
+            { cat: "Силогізми та логіка", q: "У коробці лежить 5 червоних і 5 синіх куль. Скільки треба вийняти, щоб гарантовано була 1 синя?", opts: ["2", "5", "6", "10"], a: 2 },
+            { cat: "Силогізми та логіка", q: "Марія старша за Анну, але молодша за Катерину. Хто найстарша?", opts: ["Марія", "Анна", "Катерина", "Одного віку"], a: 2 },
+            { cat: "Силогізми та логіка", q: "Скільки разів число 9 зустрічається від 1 до 100?", opts: ["10", "11", "19", "20"], a: 3 },
+            { cat: "Силогізми та логіка", q: "Книга коштує 100 грн і ще половину своєї вартості. Скільки коштує книга?", opts: ["150 грн", "200 грн", "175 грн", "125 грн"], a: 1 },
+            { cat: "Силогізми та логіка", q: "У кожному з 4 кутів кімнати сидить по 1 коту. Навпроти кожного кота сидить 3 коти. Скільки всього котів?", opts: ["4", "8", "12", "16"], a: 0 },
+            { cat: "Силогізми та логіка", q: "Двоє людей грали в шахи 2 години. Скільки годин грав кожен?", opts: ["1 годину", "2 години", "4 години", "30 хвилин"], a: 1 },
+            { cat: "Силогізми та логіка", q: "Горіло 7 свічок. 2 загасили. Скільки свічок залишиться вранці?", opts: ["5", "2", "7", "0"], a: 1 },
+
+            // --- 41–60: Математика та пропорції ---
+            { cat: "Математика та пропорції", q: "Палиця і м'яч разом коштують 110 грн. Палиця дорожча за м'яч на 100 грн. Скільки коштує м'яч?", opts: ["10 грн", "5 грн", "15 грн", "1 грн"], a: 1 },
+            { cat: "Математика та пропорції", q: "5 машин за 5 хвилин роблять 5 деталей. За скільки хвилин 100 машин зроблять 100 деталей?", opts: ["100 хв", "20 хв", "5 хв", "1 хв"], a: 2 },
+            { cat: "Математика та пропорції", q: "На озері щодня площа латаття подвоюється. На 48-й день воно вкрило все озеро. На який день була вкрита половина?", opts: ["24-й", "47-й", "46-й", "12-й"], a: 1 },
+            { cat: "Математика та пропорції", q: "Скільки буде 15% від 200?", opts: ["25", "30", "35", "20"], a: 1 },
+            { cat: "Математика та пропорції", q: "Поїзд завдовжки 1 км їде зі швидкістю 60 км/год. За скільки хвилин він повністю проїде тунель завдовжки 1 км?", opts: ["1 хв", "2 хв", "1.5 хв", "3 хв"], a: 1 },
+            { cat: "Математика та пропорції", q: "Якщо 3 кішки ловлять 3 миші за 3 хвилини, скільки мишей зловлять 6 кішок за 6 хвилин?", opts: ["6", "9", "12", "18"], a: 2 },
+            { cat: "Математика та пропорції", q: "Обчисліть: 2 + 2 × 2 - 2 ÷ 2 = ?", opts: ["3", "5", "4", "6"], a: 1 },
+            { cat: "Математика та пропорції", q: "Ціну товару підняли на 20%, а потім знизили на 20%. Як змінилася ціна?", opts: ["Не змінилася", "Зменшилась на 4%", "Збільшилась на 4%", "Зменшилась на 2%"], a: 1 },
+            { cat: "Математика та пропорції", q: "Автомобіль проїхав 180 км за 3 години. Яка його середня швидкість?", opts: ["50 км/год", "60 км/год", "70 км/год", "90 км/год"], a: 1 },
+            { cat: "Математика та пропорції", q: "Периметр квадрата дорівнює 36 см. Яка його площа?", opts: ["36 см²", "64 см²", "81 см²", "100 см²"], a: 2 },
+            { cat: "Математика та пропорції", q: "Скільки хвилин у 3.5 годинах?", opts: ["180", "200", "210", "240"], a: 2 },
+            { cat: "Математика та пропорції", q: "Поділіть 30 на 0.5 і додайте 10. Що вийде?", opts: ["25", "50", "70", "40"], a: 2 },
+            { cat: "Математика та пропорції", q: "Сума двох чисел 20, а різниця — 4. Яке більше число?", opts: ["10", "12", "14", "16"], a: 1 },
+            { cat: "Математика та пропорції", q: "Скільки буде 20% від 150?", opts: ["20", "25", "30", "35"], a: 2 },
+            { cat: "Математика та пропорції", q: "Якщо x + 7 = 15, чому дорівнює 3x?", opts: ["21", "24", "27", "30"], a: 1 },
+            { cat: "Математика та пропорції", q: "У класі 30 учнів, 40% із них — дівчата. Скільки хлопців?", opts: ["12", "15", "18", "20"], a: 2 },
+            { cat: "Математика та пропорції", q: "Яка половина від числа 1/4?", opts: ["1/2", "1/8", "1/6", "1/16"], a: 1 },
+            { cat: "Математика та пропорції", q: "Корінь квадратний із 144 дорівнює:", opts: ["11", "12", "13", "14"], a: 1 },
+            { cat: "Математика та пропорції", q: "Скільки граней у звичайного куба?", opts: ["4", "6", "8", "12"], a: 1 },
+            { cat: "Математика та пропорції", q: "Якщо 4 робітники копають яму 6 годин, за скільки її викопають 8 робітників?", opts: ["2 год", "3 год", "4 год", "12 год"], a: 1 },
+
+            // --- 61–80: Вербальні аналогії та зайве слово ---
+            { cat: "Вербальна логіка", q: "Лікар — лікарня, вчитель — ...?", opts: ["Урок", "Книга", "Школа", "Зошит"], a: 2 },
+            { cat: "Вербальна логіка", q: "Яке слово зайве: Яблуко, Груша, Морква, Слива?", opts: ["Яблуко", "Груша", "Морква", "Слива"], a: 2 },
+            { cat: "Вербальна логіка", q: "Птах — пір'я, риба — ...?", opts: ["Вода", "Плавці", "Луска", "Зябра"], a: 2 },
+            { cat: "Вербальна логіка", q: "Антонім до слова «оптиміст»:", opts: ["Реаліст", "Песиміст", "Ідеаліст", "Егоїст"], a: 1 },
+            { cat: "Вербальна логіка", q: "Книга — читати, музика — ...?", opts: ["Писати", "Слухати", "Танцювати", "Грати"], a: 1 },
+            { cat: "Вербальна логіка", q: "Яке слово зайве: Кислород, Азот, Водень, Вода?", opts: ["Кислород", "Азот", "Водень", "Вода"], a: 3 },
+            { cat: "Вербальна логіка", q: "Ранок — ніч, літо — ...?", opts: ["Осінь", "Весна", "Зима", "Спека"], a: 2 },
+            { cat: "Вербальна логіка", q: "Око — зір, вухо — ...?", opts: ["Звук", "Слух", "Голос", "Тиша"], a: 1 },
+            { cat: "Вербальна логіка", q: "Яке слово зайве: Стіл, Стілець, Шафа, Килим?", opts: ["Стіл", "Стілець", "Шафа", "Килим"], a: 3 },
+            { cat: "Вербальна логіка", q: "Хліб — пекар, будинок — ...?", opts: ["Цегла", "Будівельник", "Дах", "Вулиця"], a: 1 },
+            { cat: "Вербальна логіка", q: "Секунда — хвилина, день — ...?", opts: ["Ніч", "Тиждень", "Місяць", "Рік"], a: 1 },
+            { cat: "Вербальна логіка", q: "Яке слово зайве: Кільце, Куб, Коло, Сфера?", opts: ["Кільце", "Куб", "Коло", "Сфера"], a: 1 },
+            { cat: "Вербальна логіка", q: "Слово «ЛАМПА» зашифроване. Яке слово складеться з літер «О, С, Т, І, Л»?", opts: ["Стілець", "Стіл", "Літо", "Осінь"], a: 1 },
+            { cat: "Вербальна логіка", q: "Термометр — температура, барометр — ...?", opts: ["Вітер", "Вологість", "Тиск", "Швидкість"], a: 2 },
+            { cat: "Вербальна логіка", q: "Яке слово зайве: Київ, Львів, Одеса, Париж?", opts: ["Київ", "Львів", "Одеса", "Париж"], a: 3 },
+            { cat: "Вербальна логіка", q: "Лист — дерево, сторінка — ...?", opts: ["Зошит", "Книга", "Слово", "Автор"], a: 1 },
+            { cat: "Вербальна логіка", q: "Швидкий — повільний, щедрий — ...?", opts: ["Добрий", "Багатий", "Скупий", "Мудрий"], a: 2 },
+            { cat: "Вербальна логіка", q: "Яке слово зайве: Скрипка, Гітара, Барабан, Віолончель?", opts: ["Скрипка", "Гітара", "Барабан", "Віолончель"], a: 2 },
+            { cat: "Вербальна логіка", q: "Бензин — автомобіль, електрика — ...?", opts: ["Дріт", "Лампа", "Розетка", "Струм"], a: 1 },
+            { cat: "Вербальна логіка", q: "Хвилина — година, сантиметр — ...?", opts: ["Міліметр", "Метр", "Дециметр", "Кілометр"], a: 1 },
+
+            // --- 81–100: Просторове мислення, час та комбінаторика ---
+            { cat: "Простір і час", q: "Ви стоїте обличчям на північ. Повернули на 90° праворуч, потім на 180° ліворуч. Куди дивитеся?", opts: ["Північ", "Південь", "Схід", "Захід"], a: 3 },
+            { cat: "Простір і час", q: "О 15:00 який кут утворюють годинна та хвилинна стрілки?", opts: ["45°", "60°", "90°", "120°"], a: 2 },
+            { cat: "Простір і час", q: "Скільки ребер у куба?", opts: ["6", "8", "12", "16"], a: 2 },
+            { cat: "Простір і час", q: "Якщо позавчора була субота, який день буде післязавтра?", opts: ["Понеділок", "Вівторок", "Середа", "Четвер"], a: 2 },
+            { cat: "Простір і час", q: "У дзеркалі годинник показує 10:00. Котра насправді година?", opts: ["10:00", "2:00", "8:00", "4:00"], a: 1 },
+            { cat: "Простір і час", q: "Скільки різних трикутників вийде, якщо провести одну діагональ у квадраті?", opts: ["1", "2", "3", "4"], a: 1 },
+            { cat: "Простір і час", q: "Літак летить 2 години 10 хвилин. Якщо він вилетів о 23:20, о котрій приземлиться?", opts: ["01:20", "01:30", "01:40", "02:10"], a: 1 },
+            { cat: "Простір і час", q: "Дерев'яний куб пофарбували зовні і розрізали на 27 маленьких однакових кубиків. Скільки з них НЕ мають жодної фарбованої грані?", opts: ["0", "1", "2", "3"], a: 1 },
+            { cat: "Простір і час", q: "Скільки разів за добу хвилинна стрілка обганяє годинну?", opts: ["24", "23", "22", "12"], a: 2 },
+            { cat: "Простір і час", q: "Ви йдете 3 км на північ, 4 км на схід. Яка найкоротша відстань до старту?", opts: ["5 км", "6 км", "7 км", "4.5 км"], a: 0 },
+            { cat: "Простір і час", q: "Скільки рукостискань відбудеться, якщо 4 друзів потиснуть руку кожному по одному разу?", opts: ["4", "6", "8", "12"], a: 1 },
+            { cat: "Простір і час", q: "Скільки вершин у піраміди з квадратною основою?", opts: ["4", "5", "6", "8"], a: 1 },
+            { cat: "Простір і час", q: "О 18:00 який кут між стрілками годинника?", opts: ["90°", "120°", "150°", "180°"], a: 3 },
+            { cat: "Простір і час", q: "Якщо аркуш паперу скласти навпіл 3 рази, скільки шарів утвориться?", opts: ["3", "6", "8", "9"], a: 2 },
+            { cat: "Простір і час", q: "Скільки секунд у 2 хвилинах 45 секундах?", opts: ["145", "155", "165", "175"], a: 2 },
+            { cat: "Простір і час", q: "У черзі 10 людей. Ви стоїте 4-м з початку. Який ваш номер з кінця?", opts: ["6-й", "7-й", "8-й", "5-й"], a: 1 },
+            { cat: "Простір і час", q: "Яка фігура має нескінченну кількість осей симетрії?", opts: ["Квадрат", "Трикутник", "Коло", "Ромб"], a: 2 },
+            { cat: "Простір і час", q: "Півгодини тому до 12:00 залишалося вдвічі менше, ніж зараз? Ні, просто: котра година через 90 хвилин після 11:45?", opts: ["13:05", "13:15", "13:25", "12:45"], a: 1 },
+            { cat: "Простір і час", q: "Скільки парних чисел між 1 та 20 включно?", opts: ["8", "9", "10", "11"], a: 2 },
+            { cat: "Простір і час", q: "Останнє питання: якщо ви повністю впевнені у своїй логіці, яку відповідь оберете?", opts: ["Абсолютну впевненість", "Здоровий сумнів", "Обидва варіанти логічні", "Покладуся на долю"], a: 2 }
+        ];
+
+        /* =====================================================
+           СТАН ДОДАТКУ ТА ЗБЕРЕЖЕННЯ
+           ===================================================== */
+        const STORAGE_KEY = "iq_prank_2026_state_v1";
+        let state = {
+            name: "",
+            index: 0,
+            answers: new Array(100).fill(null),
+            startTime: null,
+            elapsedSec: 0,
+            finished: false,
+            fakeIQ: 20
+        };
+
+        let timerInterval = null;
+        let logoClicks = 0;
+        let logoClickTimer = null;
+        let audioCtx = null;
+
+        // DOM елементи
+        const screenStart = document.getElementById("screen-start");
+        const screenQuiz = document.getElementById("screen-quiz");
+        const screenProcessing = document.getElementById("screen-processing");
+        const screenResult = document.getElementById("screen-result");
+
+        const topbarStats = document.getElementById("quiz-topbar-stats");
+        const liveTimer = document.getElementById("live-timer");
+        const progressTrack = document.getElementById("progress-track");
+        const progressFill = document.getElementById("progress-fill");
+
+        const inputName = document.getElementById("user-name");
+        const btnStart = document.getElementById("btn-start");
+        const qCounter = document.getElementById("q-counter");
+        const qCategory = document.getElementById("q-category");
+        const qText = document.getElementById("q-text");
+        const optionsList = document.getElementById("options-list");
+        const btnPrev = document.getElementById("btn-prev");
+        const btnNext = document.getElementById("btn-next");
+
+        const procPercent = document.getElementById("proc-percent");
+        const procStatus = document.getElementById("proc-status");
+        const procBarFill = document.getElementById("proc-bar-fill");
+
+        const toast = document.getElementById("toast");
+
+        function showScreen(el) {
+            [screenStart, screenQuiz, screenProcessing, screenResult].forEach(s => s.classList.remove("active"));
+            el.classList.add("active");
+        }
+
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 2600);
+        }
+
+        function formatTime(sec) {
+            const m = Math.floor(sec / 60);
+            const s = sec % 60;
+            return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+        }
+
+        function formatTimeUA(sec) {
+            const m = Math.floor(sec / 60);
+            const s = sec % 60;
+            if (m === 0) return `${s} сек`;
+            return `${m} хв ${String(s).padStart(2, "0")} сек`;
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {}
+        }
+
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                if (state.startTime && !state.finished) {
+                    state.elapsedSec = Math.floor((Date.now() - state.startTime) / 1000);
+                    liveTimer.textContent = formatTime(state.elapsedSec);
+                }
+            }, 1000);
+        }
+
+        /* Прихована фішка для автора: 5 кліків на логотип — одразу на фінал */
+        document.getElementById("logo-secret").addEventListener("click", () => {
+            logoClicks++;
+            clearTimeout(logoClickTimer);
+            logoClickTimer = setTimeout(() => { logoClicks = 0; }, 1600);
+            if (logoClicks >= 5) {
+                logoClicks = 0;
+                if (!state.startTime) state.startTime = Date.now() - 42000;
+                state.elapsedSec = Math.max(12, Math.floor((Date.now() - state.startTime) / 1000));
+                showToast("Режим автора: перехід до фіналу");
+                startProcessing();
+            }
+        });
+
+        /* Запуск тесту */
+        btnStart.addEventListener("click", () => {
+            state.name = inputName.value.trim();
+            state.index = 0;
+            state.answers = new Array(100).fill(null);
+            state.startTime = Date.now();
+            state.elapsedSec = 0;
+            state.finished = false;
+            saveState();
+
+            topbarStats.style.display = "flex";
+            progressTrack.style.display = "block";
+            startTimer();
+            renderQuestion();
+            showScreen(screenQuiz);
+        });
+
+        /* Відображення питання */
+        function renderQuestion() {
+            const item = QUESTIONS[state.index];
+            const num = state.index + 1;
+            qCounter.textContent = `Питання ${num} / 100`;
+            qCategory.textContent = item.cat;
+            qText.textContent = item.q;
+            progressFill.style.width = `${num}%`;
+
+            optionsList.innerHTML = "";
+            const letters = ["А", "Б", "В", "Г"];
+            const chosen = state.answers[state.index];
+
+            item.opts.forEach((opt, i) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "option-btn" + (chosen === i ? " selected" : "");
+                btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${opt}</span>`;
+                btn.addEventListener("click", () => {
+                    state.answers[state.index] = i;
+                    saveState();
+                    // Підсвітка і плавний автоперехід
+                    document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+                    btn.classList.add("selected");
+                    btnNext.disabled = false;
+                    setTimeout(() => {
+                        goNext();
+                    }, 180);
+                });
+                optionsList.appendChild(btn);
+            });
+
+            btnPrev.disabled = state.index === 0;
+            btnNext.disabled = chosen === null;
+            btnNext.textContent = state.index === 99 ? "Завершити тест ✓" : "Далі →";
+        }
+
+        function goNext() {
+            if (state.answers[state.index] === null) return;
+            if (state.index < 99) {
+                state.index++;
+                saveState();
+                renderQuestion();
+            } else {
+                startProcessing();
+            }
+        }
+
+        btnNext.addEventListener("click", goNext);
+        btnPrev.addEventListener("click", () => {
+            if (state.index > 0) {
+                state.index--;
+                renderQuestion();
+            }
+        });
+
+        /* Екран обробки (4.5 секунди серйозного нагнітання) */
+        function startProcessing() {
+            if (timerInterval) clearInterval(timerInterval);
+            state.finished = true;
+            topbarStats.style.display = "none";
+            progressTrack.style.display = "none";
+            showScreen(screenProcessing);
+
+            const steps = [
+                { p: 0, text: "Збір відповідей та перевірка контрольних пар..." },
+                { p: 22, text: "Обробка нейронних патернів мислення..." },
+                { p: 48, text: "Нормалізація за шкалою Векслера (WAIS-IV)..." },
+                { p: 72, text: "Порівняння з базою 12.4 млн респондентів..." },
+                { p: 90, text: "Увага! Виявлено статистичну аномалію..." },
+                { p: 100, text: "Сертифікат сформовано." }
+            ];
+
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 2;
+                if (progress > 100) progress = 100;
+                procPercent.textContent = `${progress}%`;
+                procBarFill.style.width = `${progress}%`;
+
+                const currentStep = [...steps].reverse().find(s => progress >= s.p);
+                if (currentStep) procStatus.textContent = currentStep.text;
+
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(showFinalResult, 500);
+                }
+            }, 85);
+        }
+
+        /* Показ фінального пранк-сертифікату */
+        function showFinalResult() {
+            const iqPool = [17, 18, 19, 20, 20, 21, 22, 23, 24];
+            state.fakeIQ = iqPool[Math.floor(Math.random() * iqPool.length)];
+            const timeStr = formatTimeUA(Math.max(8, state.elapsedSec));
+
+            const ranks = [
+                "Нижче рівня кімнатної рослини",
+                "На межі сплячого режиму Windows",
+                "Впевнений конкурент хлібини",
+                "Офіційно поза межами кривої Гаусса"
+            ];
+            const verdicts = [
+                `Абсолютний рекорд. Щоб набрати ${state.fakeIQ} IQ на 100 питаннях, потрібно мати талант. Можливо, ви клацали носом або довірилися інтуїції хлібини.`,
+                `Система тричі перерахувала ваші відповіді, сподіваючись на баг. Багу не виявилося. Рекомендуємо відпочити та випити теплого чаю.`,
+                `Ви витратили ${timeStr} на те, щоб офіційно підтвердити цей факт. Ваша логіка настільки унікальна, що не піддається науковому опису.`
+            ];
+            const compares = [
+                "Між кактусом і порожнім Excel",
+                "Ближче до роутера без інтернету",
+                "На рівні капчі «Я не робот»",
+                "Середній між тостером і тапком"
+            ];
+
+            const rank = ranks[Math.floor(Math.random() * ranks.length)];
+            const verdict = verdicts[Math.floor(Math.random() * verdicts.length)];
+            const compare = compares[Math.floor(Math.random() * compares.length)];
+
+            document.getElementById("cert-name").textContent = "Кандидат: " + (state.name || "Анонімний геній");
+            document.getElementById("cert-iq").textContent = `${state.fakeIQ} IQ`;
+            document.getElementById("cert-rank").textContent = rank;
+            document.getElementById("chart-marker-text").textContent = `ВИ: ${state.fakeIQ}`;
+            document.getElementById("cert-verdict").innerHTML = `<strong>Офіційний вердикт:</strong> ${verdict}`;
+            document.getElementById("stat-time").textContent = timeStr;
+            document.getElementById("stat-accuracy").textContent = `${Math.floor(Math.random() * 3) + 1}%`;
+            document.getElementById("stat-compare").textContent = compare;
+
+            showScreen(screenResult);
+            saveState();
+
+            // Автоматично пробуємо відтворити сумний тромбон через 1 секунду
+            setTimeout(() => {
+                playSadTrombone(true);
+            }, 700);
+        }
+
+        /* =====================================================
+           ЗВУКОВІ ЕФЕКТИ (Web Audio API, без mp3)
+           ===================================================== */
+        function ensureAudio() {
+            if (!audioCtx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (AC) audioCtx = new AC();
+            }
+            if (audioCtx && audioCtx.state === "suspended") {
+                audioCtx.resume().catch(() => {});
+            }
+        }
+
+        function playSadTrombone(silentIfBlocked = false) {
+            try {
+                ensureAudio();
+                if (!audioCtx) return;
+                if (silentIfBlocked && audioCtx.state !== "running") return;
+
+                const notes = [
+                    { f: 293.66, d: 0.42, t: 0.0 },   // D4
+                    { f: 277.18, d: 0.42, t: 0.46 },  // C#4
+                    { f: 261.63, d: 0.42, t: 0.92 },  // C4
+                    { f: 246.94, d: 0.95, t: 1.38, slide: 215 } // B3 -> slide down
+                ];
+                const now = audioCtx.currentTime;
+                notes.forEach(n => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = "sawtooth";
+                    osc.frequency.setValueAtTime(n.f, now + n.t);
+                    if (n.slide) {
+                        osc.frequency.linearRampToValueAtTime(n.slide, now + n.t + n.d);
+                    }
+                    gain.gain.setValueAtTime(0.001, now + n.t);
+                    gain.gain.linearRampToValueAtTime(0.14, now + n.t + 0.04);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
+                    const filter = audioCtx.createBiquadFilter();
+                    filter.type = "lowpass";
+                    filter.frequency.setValueAtTime(900, now + n.t);
+                    osc.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + n.t);
+                    osc.stop(now + n.t + n.d + 0.05);
+                });
+            } catch (e) {}
+        }
+
+        function playMemeBeat() {
+            try {
+                ensureAudio();
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime;
+                const freqs = [150, 150, 180, 150, 220, 150, 195, 130];
+                freqs.forEach((f, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = idx % 2 === 0 ? "square" : "triangle";
+                    osc.frequency.setValueAtTime(f, now + idx * 0.16);
+                    gain.gain.setValueAtTime(0.12, now + idx * 0.16);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.16 + 0.14);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + idx * 0.16);
+                    osc.stop(now + idx * 0.16 + 0.15);
+                });
+            } catch (e) {}
+        }
+
+        document.getElementById("btn-trombone").addEventListener("click", () => playSadTrombone(false));
+        document.getElementById("btn-beat").addEventListener("click", playMemeBeat);
+
+        /* =====================================================
+           ЗАВАНТАЖЕННЯ СЕРТИФІКАТА ЯК PNG (CANVAS)
+           ===================================================== */
+        document.getElementById("btn-download").addEventListener("click", () => {
+            const c = document.createElement("canvas");
+            c.width = 900;
+            c.height = 560;
+            const ctx = c.getContext("2d");
+
+            // Фон
+            ctx.fillStyle = "#f8fafc";
+            ctx.fillRect(0, 0, 900, 560);
+            ctx.strokeStyle = "#1e3a8a";
+            ctx.lineWidth = 8;
+            ctx.strokeRect(24, 24, 852, 512);
+
+            ctx.fillStyle = "#64748b";
+            ctx.font = "bold 16px sans-serif";
+            ctx.fillText("ОФІЦІЙНИЙ СЕРТИФІКАТ • IQ-2026-404", 60, 76);
+
+            ctx.fillStyle = "#1e3a8a";
+            ctx.font = "bold 28px sans-serif";
+            ctx.fillText("Кандидат: " + (state.name || "Анонімний геній"), 60, 118);
+
+            ctx.fillStyle = "#b91c1c";
+            ctx.font = "900 120px sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText(`${state.fakeIQ} IQ`, 450, 275);
+
+            ctx.fillStyle = "#0f172a";
+            ctx.font = "bold 26px sans-serif";
+            ctx.fillText(document.getElementById("cert-rank").textContent, 450, 325);
+
+            ctx.fillStyle = "#475569";
+            ctx.font = "20px sans-serif";
+            ctx.fillText(`Витрачено часу: ${formatTimeUA(Math.max(8, state.elapsedSec))}`, 450, 385);
+            ctx.fillText("Показник нижче 0.001% населення планети", 450, 425);
+
+            ctx.fillStyle = "#94a3b8";
+            ctx.font = "15px sans-serif";
+            ctx.fillText("© 2026 Міжнародний інститут когнітивних вимірювань", 450, 495);
+
+            const link = document.createElement("a");
+            link.download = `IQ-certificate-${state.fakeIQ}.png`;
+            link.href = c.toDataURL("image/png");
+            link.click();
+            showToast("Сертифікат завантажено!");
+        });
+
+        /* Копіювання посилання */
+        document.getElementById("btn-share").addEventListener("click", () => {
+            const url = window.location.href;
+            const tmp = document.createElement("input");
+            tmp.value = url;
+            document.body.appendChild(tmp);
+            tmp.select();
+            try {
+                document.execCommand("copy");
+                showToast("Посилання скопійовано! Скидай другу");
+            } catch (e) {
+                showToast("Скопіюй URL з адресного рядка");
+            }
+            document.body.removeChild(tmp);
+        });
+
+        /* Перезапуск */
+        document.getElementById("btn-restart").addEventListener("click", () => {
+            localStorage.removeItem(STORAGE_KEY);
+            if (timerInterval) clearInterval(timerInterval);
+            state = { name: "", index: 0, answers: new Array(100).fill(null), startTime: null, elapsedSec: 0, finished: false, fakeIQ: 20 };
+            topbarStats.style.display = "none";
+            progressTrack.style.display = "none";
+            showScreen(screenStart);
+        });
+    </script>
+</body>
+</html>
